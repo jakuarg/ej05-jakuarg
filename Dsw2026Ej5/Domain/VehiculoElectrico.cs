@@ -21,6 +21,12 @@ public class VehiculoElectrico : Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kwhBase;
+        double consumoBase = (kwhBase / 100) * kilometros;
+
+        if (GetCapacidadCarga() > 1200)
+        {
+            consumoBase *= 1.15;
+        }
+        return consumoBase;
     }
 }
